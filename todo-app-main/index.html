@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Todo app</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="banner" aria-hidden="true"></div>
+
+  <main class="app">
+    <header class="app-header">
+      <h1>TODO</h1>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode">
+        <svg class="icon-moon" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+          <path d="M23 15.5A10 10 0 0 1 10.5 3a10 10 0 1 0 12.5 12.5z" fill="currentColor"/>
+        </svg>
+        <svg class="icon-sun" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="13" cy="13" r="5" fill="currentColor" stroke="none"/>
+          <path d="M13 2v3M13 21v3M2 13h3M21 13h3M5.2 5.2l2.1 2.1M18.7 18.7l2.1 2.1M5.2 20.8l2.1-2.1M18.7 7.3l2.1-2.1"/>
+        </svg>
+      </button>
+    </header>
+
+    <form class="new-todo" id="new-todo-form">
+      <span class="circle" aria-hidden="true"></span>
+      <label for="new-todo-input" class="sr-only">New todo</label>
+      <input id="new-todo-input" type="text" placeholder="Create a new todo…" autocomplete="off" required>
+    </form>
+
+    <section class="card" aria-label="Todo list">
+      <ul id="todo-list" class="todo-list"></ul>
+
+      <div class="card-footer">
+        <span id="items-left">0 items left</span>
+
+        <div class="filters" role="group" aria-label="Filter todos">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="active" aria-pressed="false">Active</button>
+          <button type="button" data-filter="completed" aria-pressed="false">Completed</button>
+        </div>
+
+        <button type="button" id="clear-completed" class="clear">Clear Completed</button>
+      </div>
+    </section>
+
+    <p class="hint">Drag and drop to reorder list</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
